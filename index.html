@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sharunya Venkateshwaran | Portfolio Engine</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600&family=Space+Grotesk:wght=400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- INDUSTRIAL HUD TELEMETRY TRACKS -->
+<div class="hud-telemetry-left">
+  <div class="hud-axis">X-AXIS: <span id="hudX">0.00</span></div>
+  <div class="hud-track-line"><div class="hud-runner"></div></div>
+  <div class="hud-framework-label">MECH_SYS_v4.26</div>
+</div>
+
+<div class="hud-telemetry-right">
+  <div class="hud-controls">
+    <button class="site-toggle-btn" onclick="toggleTheme()" title="Switch Color Space">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line></svg>
+      <span>THEME</span>
+    </button>
+    <button class="site-toggle-btn" onclick="toggleMatrixSpeed()" title="Modulate Background Velocity">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 19 2 12 11 5 11 19"></polygon><polygon points="22 19 13 12 22 5 22 19"></polygon></svg>
+      <span>SPEED</span>
+    </button>
+  </div>
+  <div class="hud-track-line"><div class="hud-runner deceleration"></div></div>
+  <div class="hud-axis">Y-AXIS: <span id="hudY">0.00</span></div>
+</div>
+
+<canvas id="particles"></canvas>
+
+<!-- DYNAMIC GLOBAL SECTION-PEEKING ROBOT SYSTEM -->
+<div id="globalPeekingBot" class="global-peeker">
+  <div class="peeker-bubble" id="peekerQuote">System online.</div>
+  <div class="peeker-svg-wrap">
+    <svg viewBox="0 0 100 100" width="80" height="80">
+      <rect x="20" y="30" width="60" height="50" rx="12" fill="var(--bg-secondary)" stroke="var(--neon-glow)" stroke-width="3"/>
+      <circle cx="40" cy="50" r="5" fill="var(--neon-accent)"/>
+      <circle cx="60" cy="50" r="5" fill="var(--neon-accent)"/>
+      <path d="M40 65 Q50 72 60 65" stroke="var(--neon-glow)" stroke-width="2.5" fill="none"/>
+      <line x1="50" y1="30" x2="50" y2="15" stroke="var(--text-main)" stroke-width="2"/>
+      <circle cx="50" cy="12" r="4" fill="var(--neon-glow)"/>
+    </svg>
+  </div>
+</div>
+
+<!-- HERO SYSTEM -->
+<section id="home" class="hero">
+  <div class="hero-content">
+    <div class="cyber-badge">
+      <span class="pulse-dot"></span> SYSTEM DIAGNOSTIC ACTIVE
+    </div>
+    
+    <!-- FIXED SPEECH BUBBLE ANCHORING FOR THE ROBOT -->
+    <div class="feature-robot-container">
+      <div class="hero-speech-bubble">HI!</div>
+      <svg class="feature-bot-svg" viewBox="0 0 140 120" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="70" cy="112" rx="30" ry="4" fill="var(--neon-dim)" />
+        <circle cx="70" cy="15" r="5" fill="var(--neon-glow)" />
+        <line x1="70" y1="20" x2="70" y2="32" stroke="var(--text-main)" stroke-width="3" />
+        <rect x="45" y="32" width="50" height="36" rx="10" fill="var(--bg-secondary)" stroke="var(--text-main)" stroke-width="3" />
+        <g class="eye-matrix">
+          <circle cx="58" cy="50" r="4" fill="var(--neon-glow)" />
+          <circle cx="82" cy="50" r="4" fill="var(--neon-glow)" />
+        </g>
+        <path d="M58 60 Q70 66 82 60" stroke="var(--text-main)" stroke-width="2.5" fill="none" stroke-linecap="round" />
+        <rect x="38" y="74" width="64" height="38" rx="8" fill="var(--bg-secondary)" stroke="var(--text-main)" stroke-width="3" />
+        <circle cx="70" cy="93" r="7" fill="var(--neon-dim)" stroke="var(--neon-accent)" stroke-width="2" />
+        
+        <!-- Stationary Left Arm -->
+        <path d="M38 82 H24 V98 H30" stroke="var(--text-main)" stroke-width="3" stroke-linecap="round" fill="none" />
+        
+        <!-- Waving Right Arm Component -->
+        <g class="waving-arm-assembly">
+          <path d="M102 82 H116 V65" stroke="var(--text-main)" stroke-width="3" stroke-linecap="round" fill="none" />
+          <path d="M111 60 L116 65 L121 60" stroke="var(--text-main)" stroke-width="2" stroke-linecap="round" fill="none" />
+        </g>
+      </svg>
+      <div class="interactive-bot-tag" onclick="scrollToSection('menu')">EXPLORE MY WORLD</div>
+    </div>
+
+    <h1 id="typing"></h1>
+    
+    <!-- FIRST PAGE INTEGRATED LINKEDIN LINK WITH updated "CONNECT WITH ME" TEXT -->
+    <div class="hero-social-action">
+      <a href="https://www.linkedin.com/in/sharunya-venkateshwaran" target="_blank" class="hero-linkedin-btn" title="Connect on LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="linkedin-in-icon">
+          <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+        </svg>
+        <span>Connect with me in LinkedIn</span>
+      </a>
+    </div>
+
+    <p class="tagline">
+      I don't fit into a single box. I am a student who sits at the intersection of leadership and creativity. For me, technology is an exciting tool to turn imaginative ideas into real-world impact. I love leading teams, thinking outside the box, and using a dash of tech to build what’s next.
+    </p>
+    
+    <blockquote class="quote-box">
+      “The only true wisdom is in knowing you know nothing.” <br><span>— Socrates</span>
+    </blockquote>
+  </div>
+</section>
+
+<!-- LAYOUT SCHEMATIC MAP -->
+<section id="menu" class="menu-section">
+  <div class="container">
+    <h2 class="section-title text-center">Interactive System Topology Map</h2>
+    <div class="schematic-map-container">
+      <svg class="map-circuit-lines" viewBox="0 0 800 400" preserveAspectRatio="none">
+        <path d="M 100 200 L 220 100 L 400 100 L 580 100 L 700 200 L 580 300 L 400 300 L 220 300 Z" fill="none" stroke="var(--border-color)" stroke-width="2" stroke-dasharray="6,4" />
+        <path d="M 220 100 L 220 300 M 400 100 L 400 300 M 580 100 L 580 300" fill="none" stroke="rgba(165,203,214,0.15)" stroke-width="1" />
+      </svg>
+
+      <div class="map-node node-01" style="top: 50%; left: 12.5%;" onclick="scrollToSection('about')">
+        <div class="node-radar"></div><div class="node-dot"></div><div class="node-label"><span>01 //</span> About</div>
+      </div>
+      <div class="map-node node-02" style="top: 25%; left: 27.5%;" onclick="scrollToSection('education')">
+        <div class="node-radar"></div><div class="node-dot"></div><div class="node-label"><span>02 //</span> Journey</div>
+      </div>
+      <div class="map-node node-03" style="top: 25%; left: 50%;" onclick="scrollToSection('skills')">
+        <div class="node-radar"></div><div class="node-dot"></div><div class="node-label"><span>03 //</span> Skills</div>
+      </div>
+      <div class="map-node node-04" style="top: 25%; left: 72.5%;" onclick="scrollToSection('projects')">
+        <div class="node-radar"></div><div class="node-dot"></div><div class="node-label"><span>04 //</span> Projects</div>
+      </div>
+      <div class="map-node node-05" style="top: 75%; left: 72.5%;" onclick="scrollToSection('leadership')">
+        <div class="node-radar"></div><div class="node-dot"></div><div class="node-label"><span>05 //</span> Leadership</div>
+      </div>
+      <div class="map-node node-06" style="top: 75%; left: 38.7%;" onclick="scrollToSection('writing')">
+        <div class="node-radar"></div><div class="node-dot"></div><div class="node-label"><span>06 //</span> Creative</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFESSIONAL SUMMARY -->
+<section id="about" class="section reveal profile-glow-container">
+  <div class="margin-peeking-bot">
+    <svg viewBox="0 0 100 100" width="70" height="70">
+      <rect x="20" y="30" width="60" height="50" rx="8" fill="var(--neon-glow)" stroke="var(--text-main)" stroke-width="3"/>
+      <circle cx="40" cy="50" r="5" fill="var(--bg-main)"/>
+      <circle cx="60" cy="50" r="5" fill="var(--bg-main)"/>
+      <path d="M20 15 L35 30 M80 15 L65 30" stroke="var(--text-main)" stroke-width="3"/>
+      <circle cx="20" cy="15" r="4" fill="var(--neon-accent)"/>
+      <circle cx="80" cy="15" r="4" fill="var(--neon-accent)"/>
+    </svg>
+  </div>
+
+  <div class="container">
+    <h2 class="section-title">Professional Summary</h2>
+    <p class="about-text">
+      A Mechatronics and Automation engineering student who challenges with an optimisation map that combines with a natural inclination for technology and planning. Evolved skill in problem solving and exposure to process optimisation and quality standard through contributions made as part of Manufacturing Technology team at DuPont Singapore. Equipped with a solid foundation of Mechatronics and Automation with coursework involving Industry 4.0 combined with hands on project including Automatic cruise control using PLCs, Animatronic Hand capable of mimicking human motion, Conveyor-Based Object Flipping and Orientation Correction using Machine Vision and Robotic Arm. Knowledge in Computer Integrated Manufacturing (CIM) involving CNC programming for automated manufacturing processes. Ongoing individual patent on design of Passive-Flow Sliding Refrigerator. Recognised for strong leadership, communication and organisational abilities through service as Programme Representative for Mechatronics and Automation and Student Council Member. Seeking opportunities to contribute to advanced manufacturing, robotics, automation, Lean Six Sigma and Industry 4.0 initiatives.
+    </p>
+  </div>
+</section>
+
+<!-- TIMELINE JOURNEY TRACKER -->
+<section id="education" class="section bg-alt reveal">
+  <div class="container">
+    <h2 class="section-title">Interactive Journey Tracker</h2>
+    <div class="timeline-slider-container">
+      <input type="range" id="timelineSlider" min="1" max="4" value="1" step="1">
+      <div class="slider-labels">
+        <span class="label-node active" onclick="setTimelineStep(1)">01 // Academia</span>
+        <span class="label-node" onclick="setTimelineStep(2)">02 // Deployment</span>
+        <span class="label-node" onclick="setTimelineStep(3)">03 // Governance</span>
+        <span class="label-node" onclick="setTimelineStep(4)">04 // Club Exec</span>
+      </div>
+    </div>
+
+    <div class="timeline-window">
+      <div class="interactive-time-card active" id="time-node-1">
+        <div class="academic-split-layout">
+          <div class="academic-graphic-pane">
+            <div class="open-book-display">
+              <div class="left-page">
+                <span class="institution-meta-string">VELLORE INSTITUTE OF TECHNOLOGY, CHENNAI, INDIA</span>
+                <div class="page-fill-lines"></div>
+              </div>
+              <div class="book-binding-spine"></div>
+              <div class="right-page">
+                <div class="score-data-callout">9.06</div>
+                <div class="scale-label">CGPA / 10</div>
+                <div class="equivalent-footer">4.53 / 5 Scale</div>
+              </div>
+            </div>
+          </div>
+          <div class="academic-data-pane">
+            <div class="node-header"><span class="node-badge">ACADEMIC CORE</span><span class="node-date">2023 – 2027 (Ongoing)</span></div>
+            <h3>Third Year in Bachelors of Technology (Btech) Mechatronics and Automation</h3>
+            <p>Developing foundational parameters in advanced mechatronic integration, exploring process planning models, automated manufacturing logic, and kinematics setups.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="interactive-time-card" id="time-node-2">
+        <div class="node-header"><span class="node-badge industrial">INDUSTRIAL DEPLOYMENT</span><span class="node-date">May 2025 – June 2025</span></div>
+        <h3>Manufacturing Technology Intern</h3>
+        <h4>DuPont Singapore</h4>
+        <ul class="exp-bullet-list">
+          <li>Gained hands-on experience in manufacturing technology and process improvement within a global industrial environment.</li>
+          <li>Assisted in process optimisation activities, observed industry-standard safety and operational practices.</li>
+          <li>Collaborated with cross-functional teams to support continuous improvement initiatives by parallelly developing problem solving, technical and professional skills through exposure to real-world manufacturing operations.</li>
+        </ul>
+      </div>
+
+      <div class="interactive-time-card" id="time-node-3">
+        <div class="node-header"><span class="node-badge leadership">CAMPUS GOVERNANCE</span><span class="node-date">2023 – 2027</span></div>
+        <h3>Programme Representative & Student Council Member</h3>
+        <h4>Mechatronics and Automation Division</h4>
+        <p>Serving as the official department liaison while actively contributing to institutional governance paths, articulating core academic needs directly to executive boards.</p>
+      </div>
+
+      <div class="interactive-time-card" id="time-node-4">
+        <div class="node-header"><span class="node-badge administrative">EXECUTIVE STRATEGY</span><span class="node-date">2024 – 2026</span></div>
+        <h3>General Secretary & Core Admin</h3>
+        <h4>Student Club Operations</h4>
+        <p>Led full event implementation grids, monitored capital projections, and structured operational coordination pipelines for technical activities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS & KNOWLEDGE INVENTORY -->
+<section id="skills" class="section reveal">
+  <div class="container">
+    <h2 class="section-title">Skills & Knowledge Inventory</h2>
+    <div class="matrix-layout">
+      <div class="matrix-cell"><h5>Problem Solving</h5><div class="cell-bar"><div class="fill" style="width: 95%"></div></div></div>
+      <div class="matrix-cell"><h5>Communication</h5><div class="cell-bar"><div class="fill" style="width: 92%"></div></div></div>
+      <div class="matrix-cell"><h5>Process Optimisation</h5><div class="cell-bar"><div class="fill" style="width: 90%"></div></div></div>
+      <div class="matrix-cell"><h5>People Management</h5><div class="cell-bar"><div class="fill" style="width: 88%"></div></div></div>
+      <div class="matrix-cell"><h5>Critical Thinking</h5><div class="cell-bar"><div class="fill" style="width: 94%"></div></div></div>
+      <div class="matrix-cell"><h5>CNC Programming Basics</h5><div class="cell-bar"><div class="fill" style="width: 85%"></div></div></div>
+      <div class="matrix-cell"><h5>PLC Programming Basics</h5><div class="cell-bar"><div class="fill" style="width: 87%"></div></div></div>
+      <div class="matrix-cell"><h5>MATLAB Basics and Simulink</h5><div class="cell-bar"><div class="fill" style="width: 84%"></div></div></div>
+      <div class="matrix-cell"><h5>CAD Basics</h5><div class="cell-bar"><div class="fill" style="width: 89%"></div></div></div>
+      <div class="matrix-cell"><h5>Product Development (Patent)</h5><div class="cell-bar"><div class="fill" style="width: 93%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY TECHNICAL PROJECTS -->
+<section id="projects" class="section bg-alt reveal">
+  <div class="container">
+    <h2 class="section-title">Key Technical Projects</h2>
+    <div class="project-flex-grid">
+      
+      <div class="expanded-project-card">
+        <div class="card-details">
+          <span class="card-idx">CAD | PROTOTYPE / PRODUCT DEVELOPMENT</span>
+          <h3>PASSIVE-FLOW SLIDING REFRIGERATOR (PATENT)</h3>
+          <ul class="project-bullets-restored">
+            <li>This invention introduces compartment-wise sliding doors designed in such a way that air flow is channelised through all hot spots leading even distribution of temperature.</li>
+            <li>This compact design minimises cold air loss during access, improving cooling efficiency, reduces compressor load and eliminates hotspots like centre of a stack of beverages.</li>
+            <li>Thereby this mechanical design enhances overall energy conservation and refrigerator performance without any need of expensive electronic sensors and actuators.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="expanded-project-card">
+        <div class="card-details">
+          <span class="card-idx">PLC LADDER LOGIC | SIEMENS S7-1200</span>
+          <h3>AUTOMATIC CRUISE CONTROL USING PLC</h3>
+          <ul class="project-bullets-restored">
+            <li>Developed and implemented ACC system using PLC based automation framework. The system uses an ultrasonic sensor to measure real-time distance and convert it into a PLC-compatible input.</li>
+            <li>Here, PLC is used as the central controller to execute ladder logic for distance comparison, speed control and safety alarm generation.</li>
+            <li>Based on predefined thresholds, this project ensures that the speed is maintained in accordance to the distance between the ego vehicle and target vehicle using PLC which is a crucial Advanced Driver Assistance System.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="expanded-project-card">
+        <div class="card-details">
+          <span class="card-idx">MATLAB SIMULINK</span>
+          <h3>WEATHER-BASED ADAS FOR EARLY TYRE GRIP LOSS PREDICTION</h3>
+          <ul class="project-bullets-restored">
+            <li>The proposed ADAS system is developed using MATLAB Simulink-based control system that uses wheel speed data from ABS sensors to detect potential tyre slip under wet-road conditions.</li>
+            <li>Based on the detected slip ratio, control algorithm dynamically adjusts engine torque.</li>
+            <li>This improves vehicle stability and reducing skidding risk on low friction road surfaces.</li>
+            <li>A new optimised technique that uses torque and power control on engine instead of using existing antilock braking system that is more expensive and consumes more power.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="expanded-project-card">
+        <div class="card-details">
+          <span class="card-idx">ARDUINO IDE | PWM CONTROL | SENSOR INTEGRATION</span>
+          <h3>ANIMATRONIC HAND</h3>
+          <ul class="project-bullets-restored">
+            <li>Developed a functional Animatronic hand that is capable of mimicking movements of human fingers using mechanical actuation.</li>
+            <li>The system integrates flex sensors for motion detection and Arduino-based microcontroller for real-time signal processing and control of servo motors to articulate fingers.</li>
+            <li>It is focused on translating human hand gestures into precise mechanical movements through sensor-driven feedback system.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="expanded-project-card">
+        <div class="card-details">
+          <span class="card-idx">RASPBERRY PI | OPENCV | CAD | SENSOR INTEGRATION</span>
+          <h3>CONVEYOR BASED OBJECT FLIPPING AND ORIENTATION CORRECTION USING ROBOTIC ARM AND MACHINE VISION</h3>
+          <ul class="project-bullets-restored">
+            <li>Designed and developed a whole conveyor system with Robotic arm using Raspberry Pi and OpenCV for real time detection of object orientation and positional alignment.</li>
+            <li>A camera module continuously monitors cups on a conveyor, where image processing is used to identify misoriented or misaligned objects within predefined reference boundaries.</li>
+            <li>Implemented using control logics, open cv and raspberry pi for demonstrating an efficient, scalable solution for automated inspection, assembly in industrial manufacturing systems.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP & SCHOLASTIC ACHIEVEMENTS (RE-ARCHITECTED FOR A STRONG LEADERSHIP/COMMAND VIBE) -->
+<section id="leadership" class="section reveal leadership-governance-hub">
+  <div class="container">
+    <div class="leadership-header-wrapper">
+      <h2 class="section-title text-left">Leadership & Scholastic Achievements</h2>
+      <div class="status-ticker-line"><span class="ticker-glow"></span> EXECUTIVE TRACKING ONLINE</div>
+    </div>
+    
+    <div class="vast-leadership-container">
+      
+      <div class="lead-architecture-block">
+        <div class="block-system-header">
+          <div class="sys-code-tag">
+            <span class="indicator-pulse"></span>
+            <span class="sys-code">BOARD_NODE // 01A</span>
+          </div>
+          <h3>STUDENT COUNCIL MEMBER</h3>
+        </div>
+        <p class="about-text-styled">
+          Actively contributed to student governance at university by representing student concerns and interests, participating in decision-making processes and supporting the planning and execution of institutional events. Collaborated with faculty and student committees to improve campus engagement, communication, and overall student experience.
+        </p>
+      </div>
+
+      <div class="lead-architecture-block">
+        <div class="block-system-header">
+          <div class="sys-code-tag">
+            <span class="indicator-pulse"></span>
+            <span class="sys-code">BOARD_NODE // 01B</span>
+          </div>
+          <h3>PROGRAMME REPRESENTATIVE OF MECHATRONICS AND AUTOMATION</h3>
+        </div>
+        <p class="about-text-styled">
+          Serving as the official student representative for the department, acting as a liaison between students and faculty to communicate academic and administrative concerns. Coordinated with peers and faculty to support academic planning, resolve student issues, and enhance department activities through a strong feedback system.
+        </p>
+      </div>
+
+      <div class="lead-architecture-block">
+        <div class="block-system-header">
+          <div class="sys-code-tag">
+            <span class="indicator-pulse"></span>
+            <span class="sys-code">BOARD_NODE // 01C</span>
+          </div>
+          <h3>GENERAL SECRETARY OF STUDENT CLUB</h3>
+        </div>
+        <p class="about-text-styled">
+          Led and coordinated club activities by managing communication, organizing events, and supporting executive decision making. Facilitated collaboration between members and core team, ensuring smooth execution of workshops, competitions and outreach initiatives while maintaining overall club operations and engagement.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LITERARY LOG (RE-ARCHITECTED WITH CREATIVE, CLASSIC LITERARY LOG VIBES) -->
+<section id="writing" class="section bg-alt reveal creative-literary-sanctuary">
+  <div class="container">
+    <div class="literary-title-block">
+      <h2 class="section-title">Creative Expressions // Literary Log</h2>
+      <div class="literary-motif">
+        <svg viewBox="0 0 24 24" class="quill-icon" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7.6 19.3c.7-.6 1.5-1.3 2.1-2.1l8.7-8.7c1-1 1-2.7 0-3.8-1-1-2.7-1-3.8 0l-8.7 8.7c-.8.7-1.4 1.5-2.1 2.1-.5.6-.8 1.4-1.1 2.1l-.7 2.4c-.1.3 0 .6.2.8.2.2.5.3.8.2l2.4-.7c.9-.3 1.6-.7 2.2-1.3zm8.1-12.5l1.4 1.4-7.6 7.6-1.4-1.4 7.6-7.6z"/>
+        </svg>
+        <span class="motif-line"></span>
+      </div>
+    </div>
+    
+    <div class="poetry-masonry">
+      
+      <div class="poem-wrapper">
+        <div class="journal-spine-accent"></div>
+        <span class="p-header">LOG // CRAZY_MIRROR</span>
+        <h3>CRAZY MIRROR</h3>
+        <div class="poem-content">
+          <p>Have you ever been to a carnival room<br>Where mirrors show you too big, too small,<br>Too tall, too short — not you at all?<br>That’s what the world does too,<br>Showing you versions that aren’t true.</p>
+          <p>Some make you feel less,<br>Some make you feel more —<br>But none of them know<br>What you’re really here for.</p>
+          <p>We often care too much<br>About how others see us.<br>But here’s the truth:<br>Only you can truly see you.</p>
+          <p>Yes, there are people<br>Who show you your light,<br>Who remind you you’re strong,<br>And help you feel right.</p>
+          <p>But don’t mistake kind hearts<br>For those fake glass views —<br>The ones that confuse<br>And make you lose you.</p>
+          <p>Some might say,<br>“What’s wrong with feeling like the best?”<br>But that can bring pressure,<br>And fake confidence at best.</p>
+          <p>Others say,<br>“It’s fine to be seen as less Silently,”<br>But that can bury your spark,<br>And make you feel like a mess.</p>
+          <p>These mirrors are everywhere —<br>You can’t run or hide.<br>So learn to build your own reflection<br>From deep inside.</p>
+          <p>Let it be strong, clear, and proud —<br>So when the world shows a lie,<br>Your truth speaks loud.</p>
+        </div>
+      </div>
+
+      <div class="poem-wrapper">
+        <div class="journal-spine-accent"></div>
+        <span class="p-header">LOG // STAIR_REFLECTIONS</span>
+        <h3>WHERE EACH STAIR REMEMBERS</h3>
+        <div class="poem-content">
+          <p>As I walked up the stairs today,<br>faces flickered like stories in a flame,<br>A girl gazing out at a world far beyond the window,<br>another wrapped in her music’s embrace,<br>and one tangled in a quiet argument.</p>
+          <p>Their moments mirrored the eras of my own life,<br>times when I too, was consumed by something,<br>Climbing steps that never repeated,<br>all the while refining me in silence.</p>
+          <p>And when I turned back to look,<br>these stairs had carved upon three sparks of truths:</p>
+          <p class="highlighted-stanza"><strong>Love is simple, but respect is sacred</strong><br>A bond lasts only when respect stands taller than affection.</p>
+          <p class="highlighted-stanza"><strong>The past is not a locked book</strong><br>Turn its pages now and then, Not to have tears in your eyes, but to smile at how far you’ve come.</p>
+          <p class="highlighted-stanza"><strong>And anything that dims your spirit must be released</strong><br>A soul that loses itself becomes only a colourful shadow of who it once was.</p>
+          <p>So...it’s okay to seek a new circle of light,<br>to climb new stairs, to rise slower,<br>to pause, to breathe.<br>Because the stairs will wait,<br>and in every step,<br>every era,<br>Shapes you into a better version of yourself.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="system-footer">
+  <div class="container footer-content">
+    <p class="footer-copy">// Engineered by Sharunya Venkateshwaran // 2026</p>
+    <a href="https://www.linkedin.com/in/sharunya-venkateshwaran" target="_blank" class="linkedin-anchor">Connect with me in LinkedIn</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
